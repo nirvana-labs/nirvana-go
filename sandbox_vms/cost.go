@@ -33,8 +33,8 @@ func NewCostService(opts ...option.RequestOption) (r CostService) {
 	return
 }
 
-// Return a priced cost quote for the proposed Sandbox VM while it runs. A paused
-// or powered-off Sandbox VM is billed for its disk only.
+// Return a priced cost quote for the proposed Agent Sandbox while it runs. A
+// paused or powered-off Agent Sandbox is billed for its disk only.
 func (r *CostService) New(ctx context.Context, body CostNewParams, opts ...option.RequestOption) (res *shared.CostQuote, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v1/sandbox_vms/cost"
@@ -43,22 +43,22 @@ func (r *CostService) New(ctx context.Context, body CostNewParams, opts ...optio
 }
 
 type CostNewParams struct {
-	// Name of the Sandbox VM. Unique within its project.
+	// Name of the Agent Sandbox. Unique within its project.
 	Name string `json:"name" api:"required"`
-	// ID of the project to create the Sandbox VM in.
+	// ID of the project to create the Agent Sandbox in.
 	ProjectID string `json:"project_id" api:"required"`
 	// Region the resource is in.
 	//
 	// Any of "us-sva-2", "us-wdc-1".
 	Region shared.RegionName `json:"region,omitzero" api:"required"`
-	// Instance type of the Sandbox VM. Defaults to n1-highcpu-2 (2 vCPU, 4 GiB), the
-	// only size available.
+	// Instance type of the Agent Sandbox. Defaults to n1-highcpu-2 (2 vCPU, 4 GiB),
+	// the only size available.
 	InstanceType param.Opt[string] `json:"instance_type,omitzero"`
-	// ID of the VPC to place the Sandbox VM in. It must be a ready VPC in the Sandbox
-	// VM's project and region. Omit it to use the project's oldest ready VPC in the
-	// region, or a new VPC when there is none.
+	// ID of the VPC to place the Agent Sandbox in. It must be a ready VPC in the Agent
+	// Sandbox's project and region. Omit it to use the project's oldest ready VPC in
+	// the region, or a new VPC when there is none.
 	VPCID param.Opt[string] `json:"vpc_id,omitzero"`
-	// Tags to attach to the Sandbox VM.
+	// Tags to attach to the Agent Sandbox.
 	Tags []string `json:"tags,omitzero"`
 	paramObj
 }

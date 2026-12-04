@@ -200,11 +200,11 @@ type ProjectCloudResources struct {
 	NKSClusters int64 `json:"nks_clusters" api:"required"`
 	// Number of NKS node pools in the project.
 	NKSNodePools int64 `json:"nks_node_pools" api:"required"`
-	// Number of sandbox clusters in the project.
+	// Number of Agent Clusters in the project.
 	SandboxClusters int64 `json:"sandbox_clusters" api:"required"`
-	// Number of worker nodes across the project's sandbox clusters.
+	// Number of worker nodes across the project's Agent Clusters.
 	SandboxNodes int64 `json:"sandbox_nodes" api:"required"`
-	// Number of sandbox VMs in the project.
+	// Number of Agent Sandboxes in the project.
 	SandboxVMs int64 `json:"sandbox_vms" api:"required"`
 	// Number of sandboxes in the project.
 	Sandboxes int64 `json:"sandboxes" api:"required"`

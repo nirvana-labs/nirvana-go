@@ -40,7 +40,8 @@ func NewAuditLogService(opts ...option.RequestOption) (r AuditLogService) {
 	return
 }
 
-// List Audit Log entries for an organization
+// List Audit Log entries for an organization. The total count is exact up to
+// 10,000; a total of 10,001 means more than 10,000 entries match.
 func (r *AuditLogService) List(ctx context.Context, query AuditLogListParams, opts ...option.RequestOption) (res *pagination.Cursor[AuditLog], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.Options, opts)
@@ -58,7 +59,8 @@ func (r *AuditLogService) List(ctx context.Context, query AuditLogListParams, op
 	return res, nil
 }
 
-// List Audit Log entries for an organization
+// List Audit Log entries for an organization. The total count is exact up to
+// 10,000; a total of 10,001 means more than 10,000 entries match.
 func (r *AuditLogService) ListAutoPaging(ctx context.Context, query AuditLogListParams, opts ...option.RequestOption) *pagination.CursorAutoPager[AuditLog] {
 	return pagination.NewCursorAutoPager(r.List(ctx, query, opts...))
 }
