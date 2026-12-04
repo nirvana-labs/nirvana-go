@@ -33,7 +33,7 @@ func NewCostService(opts ...option.RequestOption) (r CostService) {
 	return
 }
 
-// Return a priced cost quote for the proposed Sandbox Cluster.
+// Return a priced cost quote for the proposed Agent Cluster.
 func (r *CostService) New(ctx context.Context, body CostNewParams, opts ...option.RequestOption) (res *shared.CostQuote, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v1/sandbox_clusters/cost"
@@ -44,17 +44,17 @@ func (r *CostService) New(ctx context.Context, body CostNewParams, opts ...optio
 type CostNewParams struct {
 	// Instance type of the nodes the sandboxes run on.
 	InstanceType string `json:"instance_type" api:"required"`
-	// Name of the Sandbox Cluster. Unique within its project.
+	// Name of the Agent Cluster. Unique within its project.
 	Name string `json:"name" api:"required"`
 	// Number of nodes the sandboxes run on.
 	NodeCount int64 `json:"node_count" api:"required"`
-	// ID of the project to create the Sandbox Cluster in.
+	// ID of the project to create the Agent Cluster in.
 	ProjectID string `json:"project_id" api:"required"`
 	// Region the resource is in.
 	//
 	// Any of "us-sva-2", "us-wdc-1".
 	Region shared.RegionName `json:"region,omitzero" api:"required"`
-	// Tags to attach to the Sandbox Cluster.
+	// Tags to attach to the Agent Cluster.
 	Tags []string `json:"tags,omitzero"`
 	paramObj
 }

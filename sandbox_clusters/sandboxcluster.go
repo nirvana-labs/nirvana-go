@@ -43,7 +43,7 @@ func NewSandboxClusterService(opts ...option.RequestOption) (r SandboxClusterSer
 	return
 }
 
-// Create a Sandbox Cluster to run sandboxes on. The infrastructure it runs on is
+// Create an Agent Cluster to run sandboxes on. The infrastructure it runs on is
 // provisioned in a project the platform manages.
 func (r *SandboxClusterService) New(ctx context.Context, body SandboxClusterNewParams, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
@@ -52,7 +52,7 @@ func (r *SandboxClusterService) New(ctx context.Context, body SandboxClusterNewP
 	return res, err
 }
 
-// Update a Sandbox Cluster's name and tags
+// Update an Agent Cluster's name and tags
 func (r *SandboxClusterService) Update(ctx context.Context, sandboxClusterID string, body SandboxClusterUpdateParams, opts ...option.RequestOption) (res *SandboxCluster, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxClusterID == "" {
@@ -64,7 +64,7 @@ func (r *SandboxClusterService) Update(ctx context.Context, sandboxClusterID str
 	return res, err
 }
 
-// List the Sandbox Clusters in a project
+// List the Agent Clusters in a project
 func (r *SandboxClusterService) List(ctx context.Context, query SandboxClusterListParams, opts ...option.RequestOption) (res *pagination.Cursor[SandboxCluster], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.Options, opts)
@@ -82,12 +82,12 @@ func (r *SandboxClusterService) List(ctx context.Context, query SandboxClusterLi
 	return res, nil
 }
 
-// List the Sandbox Clusters in a project
+// List the Agent Clusters in a project
 func (r *SandboxClusterService) ListAutoPaging(ctx context.Context, query SandboxClusterListParams, opts ...option.RequestOption) *pagination.CursorAutoPager[SandboxCluster] {
 	return pagination.NewCursorAutoPager(r.List(ctx, query, opts...))
 }
 
-// Delete a Sandbox Cluster, with its sandboxes and the infrastructure they run on.
+// Delete an Agent Cluster, with its sandboxes and the infrastructure they run on.
 func (r *SandboxClusterService) Delete(ctx context.Context, sandboxClusterID string, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxClusterID == "" {
@@ -99,7 +99,7 @@ func (r *SandboxClusterService) Delete(ctx context.Context, sandboxClusterID str
 	return res, err
 }
 
-// Get a Sandbox Cluster
+// Get an Agent Cluster
 func (r *SandboxClusterService) Get(ctx context.Context, sandboxClusterID string, opts ...option.RequestOption) (res *SandboxCluster, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxClusterID == "" {
@@ -111,22 +111,22 @@ func (r *SandboxClusterService) Get(ctx context.Context, sandboxClusterID string
 	return res, err
 }
 
-// A cluster sandboxes run on, in one region.
+// An Agent Cluster: a cluster sandboxes run on, in one region.
 type SandboxCluster struct {
-	// Unique identifier for the Sandbox Cluster.
+	// Unique identifier for the Agent Cluster.
 	ID string `json:"id" api:"required"`
-	// When the Sandbox Cluster was created.
+	// When the Agent Cluster was created.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// Hostname sandboxes' endpoints are served on over HTTPS, to allow in outbound
-	// firewalls. Null until assigned; a recreated Sandbox Cluster gets a new one.
+	// firewalls. Null until assigned; a recreated Agent Cluster gets a new one.
 	GatewayHostname string `json:"gateway_hostname" api:"required"`
 	// Instance type of the nodes the sandboxes run on.
 	InstanceType string `json:"instance_type" api:"required"`
-	// Name of the Sandbox Cluster.
+	// Name of the Agent Cluster.
 	Name string `json:"name" api:"required"`
 	// Number of nodes the sandboxes run on.
 	NodeCount int64 `json:"node_count" api:"required"`
-	// ID of the project the Sandbox Cluster is in.
+	// ID of the project the Agent Cluster is in.
 	ProjectID string `json:"project_id" api:"required"`
 	// Region the resource is in.
 	//
@@ -137,9 +137,9 @@ type SandboxCluster struct {
 	// Any of "pending", "creating", "updating", "ready", "deleting", "deleted",
 	// "error", "suspended".
 	Status shared.ResourceStatus `json:"status" api:"required"`
-	// Tags attached to the Sandbox Cluster.
+	// Tags attached to the Agent Cluster.
 	Tags []string `json:"tags" api:"required"`
-	// When the Sandbox Cluster was last updated.
+	// When the Agent Cluster was last updated.
 	UpdatedAt time.Time `json:"updated_at" api:"required" format:"date-time"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -187,17 +187,17 @@ func (r *SandboxClusterList) UnmarshalJSON(data []byte) error {
 type SandboxClusterNewParams struct {
 	// Instance type of the nodes the sandboxes run on.
 	InstanceType string `json:"instance_type" api:"required"`
-	// Name of the Sandbox Cluster. Unique within its project.
+	// Name of the Agent Cluster. Unique within its project.
 	Name string `json:"name" api:"required"`
 	// Number of nodes the sandboxes run on.
 	NodeCount int64 `json:"node_count" api:"required"`
-	// ID of the project to create the Sandbox Cluster in.
+	// ID of the project to create the Agent Cluster in.
 	ProjectID string `json:"project_id" api:"required"`
 	// Region the resource is in.
 	//
 	// Any of "us-sva-2", "us-wdc-1".
 	Region shared.RegionName `json:"region,omitzero" api:"required"`
-	// Tags to attach to the Sandbox Cluster.
+	// Tags to attach to the Agent Cluster.
 	Tags []string `json:"tags,omitzero"`
 	paramObj
 }
@@ -211,9 +211,9 @@ func (r *SandboxClusterNewParams) UnmarshalJSON(data []byte) error {
 }
 
 type SandboxClusterUpdateParams struct {
-	// Name of the Sandbox Cluster. Unique within its project.
+	// Name of the Agent Cluster. Unique within its project.
 	Name param.Opt[string] `json:"name,omitzero"`
-	// Tags to attach to the Sandbox Cluster.
+	// Tags to attach to the Agent Cluster.
 	Tags []string `json:"tags,omitzero"`
 	paramObj
 }
@@ -234,14 +234,14 @@ type SandboxClusterListParams struct {
 	Cursor param.Opt[string] `query:"cursor,omitzero" json:"-"`
 	// Maximum number of items to return
 	Limit param.Opt[int64] `query:"limit,omitzero" json:"-"`
-	// Filter by a case-insensitive substring of the Sandbox Cluster name
+	// Filter by a case-insensitive substring of the Agent Cluster name
 	Name param.Opt[string] `query:"name,omitzero" json:"-"`
 	// Filter by region
 	Region param.Opt[string] `query:"region,omitzero" json:"-"`
 	// Comma-separated sort terms in precedence order, each field:asc or field:desc.
 	// Fields: created_at, updated_at
 	Sort param.Opt[string] `query:"sort,omitzero" json:"-"`
-	// Filter by tags. Repeat the parameter to require several tags; a Sandbox Cluster
+	// Filter by tags. Repeat the parameter to require several tags; an Agent Cluster
 	// must carry all of them.
 	Tags []string `query:"tags,omitzero" json:"-"`
 	paramObj

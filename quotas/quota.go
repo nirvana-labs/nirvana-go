@@ -81,9 +81,10 @@ type Quota struct {
 	//
 	// Any of "us-sva-2", "us-wdc-1".
 	Region shared.RegionName `json:"region" api:"required"`
-	// Sandbox quota. vms counts the organization's Sandbox VMs in the region in every
-	// power state; vcpu and memory_gb count the nodes of its sandbox clusters and its
-	// running Sandbox VMs.
+	// Sandbox quota. clusters counts the organization's Agent Clusters in the region,
+	// and vcpu and memory_gb count their nodes; Agent Sandboxes don't count toward
+	// them. vms counts the organization's Agent Sandboxes in the region in every power
+	// state.
 	Sandboxes QuotaSandboxes `json:"sandboxes" api:"required"`
 	// Storage quota. object_storage is the data stored in the organization's buckets
 	// in the region, in GB (10^9 bytes), rounded up per project. It is measured
@@ -110,9 +111,10 @@ func (r *Quota) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
-// Sandbox quota. vms counts the organization's Sandbox VMs in the region in every
-// power state; vcpu and memory_gb count the nodes of its sandbox clusters and its
-// running Sandbox VMs.
+// Sandbox quota. clusters counts the organization's Agent Clusters in the region,
+// and vcpu and memory_gb count their nodes; Agent Sandboxes don't count toward
+// them. vms counts the organization's Agent Sandboxes in the region in every power
+// state.
 type QuotaSandboxes struct {
 	// Quota dimension detail.
 	Clusters QuotaDimensionDetail `json:"clusters" api:"required"`

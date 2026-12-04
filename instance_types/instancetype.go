@@ -77,7 +77,11 @@ func (r *InstanceTypeService) Get(ctx context.Context, region InstanceTypeGetPar
 
 // Instance type.
 type InstanceType struct {
-	Chipset string `json:"chipset" api:"required"`
+	// Whether the region has room right now for a VM or NKS node of this Instance
+	// Type. Capacity changes as resources are created and deleted, so this is a hint:
+	// a create can still be refused for lack of resources.
+	Available bool   `json:"available" api:"required"`
+	Chipset   string `json:"chipset" api:"required"`
 	// When the Instance Type was created.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	Family    string    `json:"family" api:"required"`
@@ -95,6 +99,7 @@ type InstanceType struct {
 	Vcpu      int64     `json:"vcpu" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
+		Available            respjson.Field
 		Chipset              respjson.Field
 		CreatedAt            respjson.Field
 		Family               respjson.Field

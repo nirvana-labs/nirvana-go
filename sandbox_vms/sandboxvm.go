@@ -43,8 +43,8 @@ func NewSandboxVMService(opts ...option.RequestOption) (r SandboxVMService) {
 	return
 }
 
-// Create a Sandbox VM to run sandboxes on. A Sandbox VM can be paused and resumed,
-// and is billed for compute only while it is running.
+// Create an Agent Sandbox to run sandboxes on. An Agent Sandbox can be paused and
+// resumed, and is billed for compute only while it is running.
 func (r *SandboxVMService) New(ctx context.Context, body SandboxVMNewParams, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	path := "v1/sandbox_vms"
@@ -52,7 +52,7 @@ func (r *SandboxVMService) New(ctx context.Context, body SandboxVMNewParams, opt
 	return res, err
 }
 
-// Update a Sandbox VM's name and tags
+// Update an Agent Sandbox's name and tags
 func (r *SandboxVMService) Update(ctx context.Context, sandboxVMID string, body SandboxVMUpdateParams, opts ...option.RequestOption) (res *SandboxVM, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxVMID == "" {
@@ -64,7 +64,7 @@ func (r *SandboxVMService) Update(ctx context.Context, sandboxVMID string, body 
 	return res, err
 }
 
-// List the Sandbox VMs in a project
+// List the Agent Sandboxes in a project
 func (r *SandboxVMService) List(ctx context.Context, query SandboxVMListParams, opts ...option.RequestOption) (res *pagination.Cursor[SandboxVM], err error) {
 	var raw *http.Response
 	opts = slices.Concat(r.Options, opts)
@@ -82,13 +82,13 @@ func (r *SandboxVMService) List(ctx context.Context, query SandboxVMListParams, 
 	return res, nil
 }
 
-// List the Sandbox VMs in a project
+// List the Agent Sandboxes in a project
 func (r *SandboxVMService) ListAutoPaging(ctx context.Context, query SandboxVMListParams, opts ...option.RequestOption) *pagination.CursorAutoPager[SandboxVM] {
 	return pagination.NewCursorAutoPager(r.List(ctx, query, opts...))
 }
 
-// Delete a Sandbox VM, with its sandboxes and its disk. A Sandbox VM can be
-// deleted when it is ready or failed, whether it is running, paused or powered
+// Delete an Agent Sandbox, with its sandboxes and its disk. An Agent Sandbox can
+// be deleted when it is ready or failed, whether it is running, paused or powered
 // off.
 func (r *SandboxVMService) Delete(ctx context.Context, sandboxVMID string, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
@@ -101,7 +101,7 @@ func (r *SandboxVMService) Delete(ctx context.Context, sandboxVMID string, opts 
 	return res, err
 }
 
-// Get a Sandbox VM
+// Get an Agent Sandbox
 func (r *SandboxVMService) Get(ctx context.Context, sandboxVMID string, opts ...option.RequestOption) (res *SandboxVM, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxVMID == "" {
@@ -113,10 +113,11 @@ func (r *SandboxVMService) Get(ctx context.Context, sandboxVMID string, opts ...
 	return res, err
 }
 
-// Pause a Sandbox VM. Its sandboxes stop, keeping their files and installed
+// Pause an Agent Sandbox. Its sandboxes stop, keeping their files and installed
 // packages but not their running processes or memory, and compute billing stops.
-// After an hour paused the Sandbox VM is powered off. A pause sent while another
-// change runs waits for it, and pausing a paused Sandbox VM changes nothing.
+// After an hour paused the Agent Sandbox is powered off. A pause sent while
+// another change runs waits for it, and pausing a paused Agent Sandbox changes
+// nothing.
 func (r *SandboxVMService) Pause(ctx context.Context, sandboxVMID string, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxVMID == "" {
@@ -128,9 +129,9 @@ func (r *SandboxVMService) Pause(ctx context.Context, sandboxVMID string, opts .
 	return res, err
 }
 
-// Restart a Sandbox VM's VM. Its sandboxes keep their files and installed packages
-// but not their running processes or memory. A restart sent while another change
-// runs waits for it. A billing block returns 402.
+// Restart an Agent Sandbox's VM. Its sandboxes keep their files and installed
+// packages but not their running processes or memory. A restart sent while another
+// change runs waits for it. A billing block returns 402.
 func (r *SandboxVMService) Restart(ctx context.Context, sandboxVMID string, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxVMID == "" {
@@ -142,10 +143,12 @@ func (r *SandboxVMService) Restart(ctx context.Context, sandboxVMID string, opts
 	return res, err
 }
 
-// Resume a paused or powered-off Sandbox VM, restarting its sandboxes. A resume
-// sent while another change runs waits for it, and resuming a running Sandbox VM
-// changes nothing. Resuming can fail if the organization's sandbox quota was used
-// up while the Sandbox VM was paused. A billing block returns 402.
+// Resume a paused or powered-off Agent Sandbox, restarting its sandboxes. A resume
+// sent while another change runs waits for it, and resuming a running Agent
+// Sandbox changes nothing. Pausing doesn't free quota and resuming doesn't use
+// any: a paused Agent Sandbox still counts toward the sandbox quota's vms, and
+// Agent Sandboxes don't count toward its vcpu or memory_gb. A billing block
+// returns 402.
 func (r *SandboxVMService) Resume(ctx context.Context, sandboxVMID string, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxVMID == "" {
@@ -157,32 +160,33 @@ func (r *SandboxVMService) Resume(ctx context.Context, sandboxVMID string, opts 
 	return res, err
 }
 
-// A VM sandboxes run on, in one region. It can be paused and resumed.
+// An Agent Sandbox: a VM sandboxes run on, in one region. It can be paused and
+// resumed.
 type SandboxVM struct {
-	// Unique identifier for the Sandbox VM.
+	// Unique identifier for the Agent Sandbox.
 	ID string `json:"id" api:"required"`
-	// When the Sandbox VM was created.
+	// When the Agent Sandbox was created.
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
-	// Hostname the Sandbox VM's sandbox API is served on over HTTPS. It stays the same
-	// for the life of the Sandbox VM. Null until assigned.
+	// Hostname the Agent Sandbox's sandbox API is served on over HTTPS. It stays the
+	// same for the life of the Agent Sandbox. Null until assigned.
 	EndpointHostname string `json:"endpoint_hostname" api:"required"`
-	// Version of the image the Sandbox VM runs. Null until it is running.
+	// Version of the image the Agent Sandbox runs. Null until it is running.
 	ImageVersion string `json:"image_version" api:"required"`
-	// Instance type of the Sandbox VM.
+	// Instance type of the Agent Sandbox.
 	InstanceType string `json:"instance_type" api:"required"`
-	// Name of the Sandbox VM.
+	// Name of the Agent Sandbox.
 	Name string `json:"name" api:"required"`
-	// Version of OpenSandbox the Sandbox VM runs. Null until it is running.
+	// Version of OpenSandbox the Agent Sandbox runs. Null until it is running.
 	OpensandboxVersion string `json:"opensandbox_version" api:"required"`
-	// When the Sandbox VM was paused. Null while it is running.
+	// When the Agent Sandbox was paused. Null while it is running.
 	PausedAt time.Time `json:"paused_at" api:"required" format:"date-time"`
-	// Whether the Sandbox VM's sandboxes can run.
+	// Whether the Agent Sandbox's sandboxes can run.
 	//
 	// Any of "running", "paused", "powered_off".
 	PowerState SandboxVMPowerState `json:"power_state" api:"required"`
-	// When the paused Sandbox VM is, or was, powered off. Null while it is running.
+	// When the paused Agent Sandbox is, or was, powered off. Null while it is running.
 	PowersOffAt time.Time `json:"powers_off_at" api:"required" format:"date-time"`
-	// ID of the project the Sandbox VM is in.
+	// ID of the project the Agent Sandbox is in.
 	ProjectID string `json:"project_id" api:"required"`
 	// Region the resource is in.
 	//
@@ -193,11 +197,11 @@ type SandboxVM struct {
 	// Any of "pending", "creating", "updating", "ready", "deleting", "deleted",
 	// "error", "suspended".
 	Status shared.ResourceStatus `json:"status" api:"required"`
-	// Tags attached to the Sandbox VM.
+	// Tags attached to the Agent Sandbox.
 	Tags []string `json:"tags" api:"required"`
-	// When the Sandbox VM was last updated.
+	// When the Agent Sandbox was last updated.
 	UpdatedAt time.Time `json:"updated_at" api:"required" format:"date-time"`
-	// ID of the VPC the Sandbox VM is in. Null until it is placed in one.
+	// ID of the VPC the Agent Sandbox is in. Null until it is placed in one.
 	VPCID string `json:"vpc_id" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -228,7 +232,7 @@ func (r *SandboxVM) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
-// Whether the Sandbox VM's sandboxes can run.
+// Whether the Agent Sandbox's sandboxes can run.
 type SandboxVMPowerState string
 
 const (
@@ -257,22 +261,22 @@ func (r *SandboxVMList) UnmarshalJSON(data []byte) error {
 }
 
 type SandboxVMNewParams struct {
-	// Name of the Sandbox VM. Unique within its project.
+	// Name of the Agent Sandbox. Unique within its project.
 	Name string `json:"name" api:"required"`
-	// ID of the project to create the Sandbox VM in.
+	// ID of the project to create the Agent Sandbox in.
 	ProjectID string `json:"project_id" api:"required"`
 	// Region the resource is in.
 	//
 	// Any of "us-sva-2", "us-wdc-1".
 	Region shared.RegionName `json:"region,omitzero" api:"required"`
-	// Instance type of the Sandbox VM. Defaults to n1-highcpu-2 (2 vCPU, 4 GiB), the
-	// only size available.
+	// Instance type of the Agent Sandbox. Defaults to n1-highcpu-2 (2 vCPU, 4 GiB),
+	// the only size available.
 	InstanceType param.Opt[string] `json:"instance_type,omitzero"`
-	// ID of the VPC to place the Sandbox VM in. It must be a ready VPC in the Sandbox
-	// VM's project and region. Omit it to use the project's oldest ready VPC in the
-	// region, or a new VPC when there is none.
+	// ID of the VPC to place the Agent Sandbox in. It must be a ready VPC in the Agent
+	// Sandbox's project and region. Omit it to use the project's oldest ready VPC in
+	// the region, or a new VPC when there is none.
 	VPCID param.Opt[string] `json:"vpc_id,omitzero"`
-	// Tags to attach to the Sandbox VM.
+	// Tags to attach to the Agent Sandbox.
 	Tags []string `json:"tags,omitzero"`
 	paramObj
 }
@@ -286,9 +290,9 @@ func (r *SandboxVMNewParams) UnmarshalJSON(data []byte) error {
 }
 
 type SandboxVMUpdateParams struct {
-	// Name of the Sandbox VM. Unique within its project.
+	// Name of the Agent Sandbox. Unique within its project.
 	Name param.Opt[string] `json:"name,omitzero"`
-	// Tags to attach to the Sandbox VM.
+	// Tags to attach to the Agent Sandbox.
 	Tags []string `json:"tags,omitzero"`
 	paramObj
 }
@@ -309,15 +313,15 @@ type SandboxVMListParams struct {
 	Cursor param.Opt[string] `query:"cursor,omitzero" json:"-"`
 	// Maximum number of items to return
 	Limit param.Opt[int64] `query:"limit,omitzero" json:"-"`
-	// Filter by a case-insensitive substring of the Sandbox VM name
+	// Filter by a case-insensitive substring of the Agent Sandbox name
 	Name param.Opt[string] `query:"name,omitzero" json:"-"`
 	// Filter by region
 	Region param.Opt[string] `query:"region,omitzero" json:"-"`
 	// Comma-separated sort terms in precedence order, each field:asc or field:desc.
 	// Fields: created_at, updated_at
 	Sort param.Opt[string] `query:"sort,omitzero" json:"-"`
-	// Filter by tags. Repeat the parameter to require several tags; a Sandbox VM must
-	// carry all of them.
+	// Filter by tags. Repeat the parameter to require several tags; an Agent Sandbox
+	// must carry all of them.
 	Tags []string `query:"tags,omitzero" json:"-"`
 	paramObj
 }
