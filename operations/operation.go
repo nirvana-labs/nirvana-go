@@ -84,6 +84,9 @@ type Operation struct {
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// Structured details about what an operation is changing.
 	Details OperationDetails `json:"details" api:"required"`
+	// Why the Operation failed. Null unless its status is failed, and for some
+	// Operations that failed without a recorded reason.
+	Error OperationError `json:"error" api:"required"`
 	// Kind of Operation.
 	//
 	// Any of "vm", "volume", "vpc", "firewall_rule", "nks_cluster", "nks_node_pool",
@@ -108,6 +111,7 @@ type Operation struct {
 		ID          respjson.Field
 		CreatedAt   respjson.Field
 		Details     respjson.Field
+		Error       respjson.Field
 		Kind        respjson.Field
 		ProjectID   respjson.Field
 		ResourceID  respjson.Field
@@ -122,6 +126,31 @@ type Operation struct {
 // Returns the unmodified JSON received from the API
 func (r Operation) RawJSON() string { return r.JSON.raw }
 func (r *Operation) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// Why the Operation failed. Null unless its status is failed, and for some
+// Operations that failed without a recorded reason.
+type OperationError struct {
+	// Human-readable description of the error, including when the Operation may have
+	// left the resource in an error state.
+	Message string `json:"message" api:"required"`
+	// Type of the error: the type a request failing with the same error returns, such
+	// as QUOTA_EXCEEDED_ERROR, or UNEXPECTED_ERROR when the Operation failed for a
+	// reason other than the request itself.
+	Type string `json:"type" api:"required"`
+	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
+	JSON struct {
+		Message     respjson.Field
+		Type        respjson.Field
+		ExtraFields map[string]respjson.Field
+		raw         string
+	} `json:"-"`
+}
+
+// Returns the unmodified JSON received from the API
+func (r OperationError) RawJSON() string { return r.JSON.raw }
+func (r *OperationError) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 

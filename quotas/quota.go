@@ -26,7 +26,8 @@ import (
 // automatically. You should not instantiate this service directly, and instead use
 // the [NewQuotaService] method instead.
 type QuotaService struct {
-	Options []option.RequestOption
+	Options  []option.RequestOption
+	Requests RequestService
 }
 
 // NewQuotaService generates a new service that applies the given options to each
@@ -35,6 +36,7 @@ type QuotaService struct {
 func NewQuotaService(opts ...option.RequestOption) (r QuotaService) {
 	r = QuotaService{}
 	r.Options = opts
+	r.Requests = NewRequestService(opts...)
 	return
 }
 
