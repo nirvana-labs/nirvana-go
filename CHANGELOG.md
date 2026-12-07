@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.0](https://github.com/nirvana-labs/nirvana-go/compare/v3.3.1...v3.4.0) (2026-12-07)
+
+
+### Features
+
+* **stlc:** map quotas.requests.create (POST /v1/quotas/requests) ([7e15084](https://github.com/nirvana-labs/nirvana-go/commit/7e15084a16929e7628ccb4b6d31f2b405307a8d5))
+
+
+### Chores
+
+* **nirvana-api:** update OpenAPI spec ([7e15084](https://github.com/nirvana-labs/nirvana-go/commit/7e15084a16929e7628ccb4b6d31f2b405307a8d5))
+
 ## [3.3.1](https://github.com/nirvana-labs/nirvana-go/compare/v3.3.0...v3.3.1) (2026-12-04)
 
 
