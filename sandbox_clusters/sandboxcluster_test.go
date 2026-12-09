@@ -62,8 +62,9 @@ func TestSandboxClusterUpdateWithOptionalParams(t *testing.T) {
 		context.TODO(),
 		"sandbox_cluster_id",
 		sandbox_clusters.SandboxClusterUpdateParams{
-			Name: nirvana.String("my-sandboxes"),
-			Tags: []string{"production", "agents"},
+			Name:      nirvana.String("my-sandboxes"),
+			NodeCount: nirvana.Int(4),
+			Tags:      []string{"production", "agents"},
 		},
 	)
 	if err != nil {

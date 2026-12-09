@@ -52,8 +52,8 @@ func (r *SandboxClusterService) New(ctx context.Context, body SandboxClusterNewP
 	return res, err
 }
 
-// Update an Agent Cluster's name and tags
-func (r *SandboxClusterService) Update(ctx context.Context, sandboxClusterID string, body SandboxClusterUpdateParams, opts ...option.RequestOption) (res *SandboxCluster, err error) {
+// Update an Agent Cluster's name and tags, or grow it to more nodes
+func (r *SandboxClusterService) Update(ctx context.Context, sandboxClusterID string, body SandboxClusterUpdateParams, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if sandboxClusterID == "" {
 		err = errors.New("missing required sandbox_cluster_id parameter")
@@ -124,7 +124,8 @@ type SandboxCluster struct {
 	InstanceType string `json:"instance_type" api:"required"`
 	// Name of the Agent Cluster.
 	Name string `json:"name" api:"required"`
-	// Number of nodes the sandboxes run on.
+	// Number of nodes the sandboxes run on. While the Agent Cluster grows, the count
+	// it is growing from.
 	NodeCount int64 `json:"node_count" api:"required"`
 	// ID of the project the Agent Cluster is in.
 	ProjectID string `json:"project_id" api:"required"`
@@ -213,6 +214,9 @@ func (r *SandboxClusterNewParams) UnmarshalJSON(data []byte) error {
 type SandboxClusterUpdateParams struct {
 	// Name of the Agent Cluster. Unique within its project.
 	Name param.Opt[string] `json:"name,omitzero"`
+	// Number of nodes the sandboxes run on. Can only grow. Sandboxes keep running
+	// while the nodes are added.
+	NodeCount param.Opt[int64] `json:"node_count,omitzero"`
 	// Tags to attach to the Agent Cluster.
 	Tags []string `json:"tags,omitzero"`
 	paramObj
