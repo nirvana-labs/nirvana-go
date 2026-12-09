@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.1](https://github.com/nirvana-labs/nirvana-go/compare/v3.4.0...v3.4.1) (2026-12-09)
+
+
+### Chores
+
+* **nirvana-api:** update OpenAPI spec ([9470d37](https://github.com/nirvana-labs/nirvana-go/commit/9470d37f6ecbc2802b80a845b52f94ff61abff60))
+
 ## [3.4.0](https://github.com/nirvana-labs/nirvana-go/compare/v3.3.1...v3.4.0) (2026-12-07)
 
 
