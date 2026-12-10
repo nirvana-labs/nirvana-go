@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.5.0](https://github.com/nirvana-labs/nirvana-go/compare/v3.4.1...v3.5.0) (2026-12-10)
+
+
+### Features
+
+* **stlc:** map compute.volumes.snapshots and quotas.requests list/get/cancel [CORE-5464] ([addb74e](https://github.com/nirvana-labs/nirvana-go/commit/addb74e1e8ba3872d081c18c0826a91360839757))
+
+
+### Chores
+
+* **nirvana-api:** update OpenAPI spec ([addb74e](https://github.com/nirvana-labs/nirvana-go/commit/addb74e1e8ba3872d081c18c0826a91360839757))
+* **nirvana-api:** update OpenAPI spec ([addb74e](https://github.com/nirvana-labs/nirvana-go/commit/addb74e1e8ba3872d081c18c0826a91360839757))
+
 ## [3.4.1](https://github.com/nirvana-labs/nirvana-go/compare/v3.4.0...v3.4.1) (2026-12-09)
 
 
