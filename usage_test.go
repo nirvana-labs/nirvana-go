@@ -34,14 +34,14 @@ func TestUsage(t *testing.T) {
 		},
 		InstanceType:    "n1-standard-2",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2025-10-01",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
 		SSHKey: compute.SSHKeyRequestParam{
 			PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 		},
-		SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+		SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+		OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 	})
 	if err != nil {
 		t.Fatalf("err should be nil: %s", err.Error())

@@ -72,6 +72,9 @@ type VolumeAvailabilityNewParams struct {
 	//
 	// Any of "abs".
 	Type VolumeType `json:"type,omitzero" api:"required"`
+	// ID of a ready snapshot in the same region. Omit vm_id when restoring a snapshot.
+	// The requested size must be at least the snapshot's size.
+	SourceSnapshotID param.Opt[string] `json:"source_snapshot_id,omitzero" format:"uuid"`
 	// ID of the VM the Volume is attached to.
 	VMID param.Opt[string] `json:"vm_id,omitzero"`
 	// Tags to attach to the Volume.

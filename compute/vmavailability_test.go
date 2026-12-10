@@ -30,13 +30,13 @@ func TestVMAvailabilityNewWithOptionalParams(t *testing.T) {
 	)
 	err := client.Compute.VMs.Availability.New(context.TODO(), compute.VMAvailabilityNewParams{
 		BootVolume: compute.VMAvailabilityNewParamsBootVolume{
-			Size: 100,
-			Type: compute.VolumeTypeABS,
-			Tags: []string{"production", "ethereum"},
+			Size:             100,
+			Type:             compute.VolumeTypeABS,
+			SourceSnapshotID: nirvana.String("123e4567-e89b-12d3-a456-426614174000"),
+			Tags:             []string{"production", "ethereum"},
 		},
 		InstanceType:    "n1-standard-8",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2026-05-18",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
@@ -50,7 +50,8 @@ func TestVMAvailabilityNewWithOptionalParams(t *testing.T) {
 			Type: compute.VolumeTypeABS,
 			Tags: []string{"production", "ethereum"},
 		}},
-		Tags: []string{"production", "ethereum"},
+		OSImageName: nirvana.String("ubuntu-noble-2026-05-18"),
+		Tags:        []string{"production", "ethereum"},
 	})
 	if err != nil {
 		var apierr *nirvana.Error

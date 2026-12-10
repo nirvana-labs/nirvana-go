@@ -32,6 +32,7 @@ type VolumeService struct {
 	Options      []option.RequestOption
 	Availability VolumeAvailabilityService
 	Cost         VolumeCostService
+	Snapshots    VolumeSnapshotService
 }
 
 // NewVolumeService generates a new service that applies the given options to each
@@ -42,6 +43,7 @@ func NewVolumeService(opts ...option.RequestOption) (r VolumeService) {
 	r.Options = opts
 	r.Availability = NewVolumeAvailabilityService(opts...)
 	r.Cost = NewVolumeCostService(opts...)
+	r.Snapshots = NewVolumeSnapshotService(opts...)
 	return
 }
 
@@ -88,7 +90,7 @@ func (r *VolumeService) ListAutoPaging(ctx context.Context, query VolumeListPara
 	return pagination.NewCursorAutoPager(r.List(ctx, query, opts...))
 }
 
-// Delete a Volume. Boot or data volumes can be deleted.
+// Delete a boot or data volume. Its snapshots are deleted before the volume.
 func (r *VolumeService) Delete(ctx context.Context, volumeID string, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if volumeID == "" {
@@ -248,6 +250,9 @@ type VolumeNewParams struct {
 	//
 	// Any of "abs".
 	Type VolumeType `json:"type,omitzero" api:"required"`
+	// ID of a ready snapshot in the same region. Omit vm_id when restoring a snapshot.
+	// The requested size must be at least the snapshot's size.
+	SourceSnapshotID param.Opt[string] `json:"source_snapshot_id,omitzero" format:"uuid"`
 	// ID of the VM the Volume is attached to.
 	VMID param.Opt[string] `json:"vm_id,omitzero"`
 	// Tags to attach to the Volume.

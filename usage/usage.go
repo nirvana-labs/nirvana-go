@@ -92,7 +92,7 @@ type Usage struct {
 	//
 	// Any of "vm", "volume", "vpc", "nks_cluster", "nks_node_pool",
 	// "nks_load_balancer", "object_storage_user", "sandbox_cluster", "sandbox_vm",
-	// "sandbox".
+	// "sandbox", "volume_snapshot".
 	ResourceType UsageResourceType `json:"resource_type" api:"required"`
 	StartedAt    string            `json:"started_at" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
@@ -200,6 +200,7 @@ const (
 	UsageResourceTypeSandboxCluster    UsageResourceType = "sandbox_cluster"
 	UsageResourceTypeSandboxVM         UsageResourceType = "sandbox_vm"
 	UsageResourceTypeSandbox           UsageResourceType = "sandbox"
+	UsageResourceTypeVolumeSnapshot    UsageResourceType = "volume_snapshot"
 )
 
 type UsageListParams struct {

@@ -93,6 +93,8 @@ type Quota struct {
 	// periodically, so it can trail recent writes by several minutes and can exceed
 	// the limit. New buckets cannot be created once used reaches the limit; a limit of
 	// 0 means object storage is not available to the organization in the region.
+	// volume_snapshots counts the organization's volume snapshots in the region, in
+	// every status.
 	Storage QuotaStorage `json:"storage" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
@@ -257,17 +259,22 @@ func (r *QuotaNKS) UnmarshalJSON(data []byte) error {
 // periodically, so it can trail recent writes by several minutes and can exceed
 // the limit. New buckets cannot be created once used reaches the limit; a limit of
 // 0 means object storage is not available to the organization in the region.
+// volume_snapshots counts the organization's volume snapshots in the region, in
+// every status.
 type QuotaStorage struct {
 	// Quota dimension detail.
 	ABS QuotaDimensionDetail `json:"abs" api:"required"`
 	// Quota dimension detail.
 	ObjectStorage QuotaDimensionDetail `json:"object_storage" api:"required"`
+	// Quota dimension detail.
+	VolumeSnapshots QuotaDimensionDetail `json:"volume_snapshots" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
-		ABS           respjson.Field
-		ObjectStorage respjson.Field
-		ExtraFields   map[string]respjson.Field
-		raw           string
+		ABS             respjson.Field
+		ObjectStorage   respjson.Field
+		VolumeSnapshots respjson.Field
+		ExtraFields     map[string]respjson.Field
+		raw             string
 	} `json:"-"`
 }
 

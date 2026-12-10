@@ -47,14 +47,14 @@ func TestUserAgentHeader(t *testing.T) {
 		},
 		InstanceType:    "n1-standard-2",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2025-10-01",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
 		SSHKey: compute.SSHKeyRequestParam{
 			PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 		},
-		SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+		SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+		OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 	})
 	if userAgent != fmt.Sprintf("NirvanaLabs/Go %s", internal.PackageVersion) {
 		t.Errorf("Expected User-Agent to be correct, but got: %#v", userAgent)
@@ -86,14 +86,14 @@ func TestRetryAfter(t *testing.T) {
 		},
 		InstanceType:    "n1-standard-2",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2025-10-01",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
 		SSHKey: compute.SSHKeyRequestParam{
 			PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 		},
-		SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+		SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+		OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 	})
 	if err == nil {
 		t.Error("Expected there to be a cancel error")
@@ -136,14 +136,14 @@ func TestDeleteRetryCountHeader(t *testing.T) {
 		},
 		InstanceType:    "n1-standard-2",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2025-10-01",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
 		SSHKey: compute.SSHKeyRequestParam{
 			PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 		},
-		SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+		SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+		OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 	})
 	if err == nil {
 		t.Error("Expected there to be a cancel error")
@@ -181,14 +181,14 @@ func TestOverwriteRetryCountHeader(t *testing.T) {
 		},
 		InstanceType:    "n1-standard-2",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2025-10-01",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
 		SSHKey: compute.SSHKeyRequestParam{
 			PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 		},
-		SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+		SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+		OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 	})
 	if err == nil {
 		t.Error("Expected there to be a cancel error")
@@ -225,14 +225,14 @@ func TestRetryAfterMs(t *testing.T) {
 		},
 		InstanceType:    "n1-standard-2",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2025-10-01",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
 		SSHKey: compute.SSHKeyRequestParam{
 			PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 		},
-		SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+		SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+		OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 	})
 	if err == nil {
 		t.Error("Expected there to be a cancel error")
@@ -263,14 +263,14 @@ func TestContextCancel(t *testing.T) {
 		},
 		InstanceType:    "n1-standard-2",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2025-10-01",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
 		SSHKey: compute.SSHKeyRequestParam{
 			PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 		},
-		SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+		SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+		OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 	})
 	if err == nil {
 		t.Error("Expected there to be a cancel error")
@@ -298,14 +298,14 @@ func TestContextCancelDelay(t *testing.T) {
 		},
 		InstanceType:    "n1-standard-2",
 		Name:            "my-vm",
-		OSImageName:     "ubuntu-noble-2025-10-01",
 		ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 		PublicIPEnabled: true,
 		Region:          shared.RegionNameUsSva2,
 		SSHKey: compute.SSHKeyRequestParam{
 			PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 		},
-		SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+		SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+		OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 	})
 	if err == nil {
 		t.Error("expected there to be a cancel error")
@@ -339,14 +339,14 @@ func TestContextDeadline(t *testing.T) {
 			},
 			InstanceType:    "n1-standard-2",
 			Name:            "my-vm",
-			OSImageName:     "ubuntu-noble-2025-10-01",
 			ProjectID:       "123e4567-e89b-12d3-a456-426614174000",
 			PublicIPEnabled: true,
 			Region:          shared.RegionNameUsSva2,
 			SSHKey: compute.SSHKeyRequestParam{
 				PublicKey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDBIASkmwNiLcdlW6927Zjt1Hf7Kw/PpEZ4Zm+wU9wn2",
 			},
-			SubnetID: "123e4567-e89b-12d3-a456-426614174000",
+			SubnetID:    "123e4567-e89b-12d3-a456-426614174000",
+			OSImageName: nirvana.String("ubuntu-noble-2025-10-01"),
 		})
 		if err == nil {
 			t.Error("expected there to be a deadline error")
