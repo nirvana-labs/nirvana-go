@@ -64,8 +64,6 @@ type VMAvailabilityNewParams struct {
 	InstanceType string `json:"instance_type" api:"required"`
 	// Name of the VM.
 	Name string `json:"name" api:"required"`
-	// Name of the OS Image to use for the VM.
-	OSImageName string `json:"os_image_name" api:"required"`
 	// Project ID to create the VM in.
 	ProjectID string `json:"project_id" api:"required"`
 	// Whether to enable public IP for the VM.
@@ -78,6 +76,9 @@ type VMAvailabilityNewParams struct {
 	SSHKey SSHKeyRequestParam `json:"ssh_key,omitzero" api:"required"`
 	// ID of the subnet to use for the VM.
 	SubnetID string `json:"subnet_id" api:"required"`
+	// Name of the OS Image to use for the VM. Required unless
+	// boot_volume.source_snapshot_id is set.
+	OSImageName param.Opt[string] `json:"os_image_name,omitzero"`
 	// Data volumes for the VM.
 	DataVolumes []VMAvailabilityNewParamsDataVolume `json:"data_volumes,omitzero"`
 	// Tags to attach to the VM.
@@ -103,6 +104,10 @@ type VMAvailabilityNewParamsBootVolume struct {
 	//
 	// Any of "abs".
 	Type VolumeType `json:"type,omitzero" api:"required"`
+	// ID of a ready snapshot in the VM's region to restore the boot volume from,
+	// instead of the OS image. Omit os_image_name when it is set. The size must be at
+	// least the snapshot's size.
+	SourceSnapshotID param.Opt[string] `json:"source_snapshot_id,omitzero" format:"uuid"`
 	// Tags to attach to the Volume.
 	Tags []string `json:"tags,omitzero"`
 	paramObj

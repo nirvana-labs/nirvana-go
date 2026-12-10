@@ -90,7 +90,7 @@ type Operation struct {
 	// Kind of Operation.
 	//
 	// Any of "vm", "volume", "vpc", "firewall_rule", "nks_cluster", "nks_node_pool",
-	// "sandbox_cluster", "sandbox_vm", "bucket".
+	// "sandbox_cluster", "sandbox_vm", "bucket", "volume_snapshot".
 	Kind OperationKind `json:"kind" api:"required"`
 	// Project ID the Operation belongs to.
 	ProjectID string `json:"project_id" api:"required"`
@@ -161,9 +161,19 @@ type OperationDetails struct {
 	// Map of changed field names to their from/to diffs. Keys depend on the parent
 	// operation's kind+type.
 	Changes OperationChanges `json:"changes" api:"required"`
+	// Map of parameter names to the values that shape how the operation carries out
+	// its changes. Keys depend on the parent operation's kind+type. Values are scalars
+	// (string, number, boolean) or string arrays.
+	Parameters map[string]OperationDetailsParameterUnion `json:"parameters"`
+	// Map of result names to what the operation brought about, recorded as it runs.
+	// Keys depend on the parent operation's kind+type. Values are scalars (string,
+	// number, boolean) or string arrays.
+	Results map[string]OperationDetailsResultUnion `json:"results"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
 		Changes     respjson.Field
+		Parameters  respjson.Field
+		Results     respjson.Field
 		ExtraFields map[string]respjson.Field
 		raw         string
 	} `json:"-"`
@@ -172,6 +182,110 @@ type OperationDetails struct {
 // Returns the unmodified JSON received from the API
 func (r OperationDetails) RawJSON() string { return r.JSON.raw }
 func (r *OperationDetails) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// OperationDetailsParameterUnion contains all possible properties and values from
+// [string], [float64], [bool], [[]string].
+//
+// Use the methods beginning with 'As' to cast the union to one of its variants.
+//
+// If the underlying value is not a json object, one of the following properties
+// will be valid: OfString OfFloat OfBool OfStringArray]
+type OperationDetailsParameterUnion struct {
+	// This field will be present if the value is a [string] instead of an object.
+	OfString string `json:",inline"`
+	// This field will be present if the value is a [float64] instead of an object.
+	OfFloat float64 `json:",inline"`
+	// This field will be present if the value is a [bool] instead of an object.
+	OfBool bool `json:",inline"`
+	// This field will be present if the value is a [[]string] instead of an object.
+	OfStringArray []string `json:",inline"`
+	JSON          struct {
+		OfString      respjson.Field
+		OfFloat       respjson.Field
+		OfBool        respjson.Field
+		OfStringArray respjson.Field
+		raw           string
+	} `json:"-"`
+}
+
+func (u OperationDetailsParameterUnion) AsString() (v string) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+func (u OperationDetailsParameterUnion) AsFloat() (v float64) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+func (u OperationDetailsParameterUnion) AsBool() (v bool) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+func (u OperationDetailsParameterUnion) AsStringArray() (v []string) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+// Returns the unmodified JSON received from the API
+func (u OperationDetailsParameterUnion) RawJSON() string { return u.JSON.raw }
+
+func (r *OperationDetailsParameterUnion) UnmarshalJSON(data []byte) error {
+	return apijson.UnmarshalRoot(data, r)
+}
+
+// OperationDetailsResultUnion contains all possible properties and values from
+// [string], [float64], [bool], [[]string].
+//
+// Use the methods beginning with 'As' to cast the union to one of its variants.
+//
+// If the underlying value is not a json object, one of the following properties
+// will be valid: OfString OfFloat OfBool OfStringArray]
+type OperationDetailsResultUnion struct {
+	// This field will be present if the value is a [string] instead of an object.
+	OfString string `json:",inline"`
+	// This field will be present if the value is a [float64] instead of an object.
+	OfFloat float64 `json:",inline"`
+	// This field will be present if the value is a [bool] instead of an object.
+	OfBool bool `json:",inline"`
+	// This field will be present if the value is a [[]string] instead of an object.
+	OfStringArray []string `json:",inline"`
+	JSON          struct {
+		OfString      respjson.Field
+		OfFloat       respjson.Field
+		OfBool        respjson.Field
+		OfStringArray respjson.Field
+		raw           string
+	} `json:"-"`
+}
+
+func (u OperationDetailsResultUnion) AsString() (v string) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+func (u OperationDetailsResultUnion) AsFloat() (v float64) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+func (u OperationDetailsResultUnion) AsBool() (v bool) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+func (u OperationDetailsResultUnion) AsStringArray() (v []string) {
+	apijson.UnmarshalRoot(json.RawMessage(u.JSON.raw), &v)
+	return
+}
+
+// Returns the unmodified JSON received from the API
+func (u OperationDetailsResultUnion) RawJSON() string { return u.JSON.raw }
+
+func (r *OperationDetailsResultUnion) UnmarshalJSON(data []byte) error {
 	return apijson.UnmarshalRoot(data, r)
 }
 
@@ -314,6 +428,7 @@ const (
 	OperationKindSandboxCluster OperationKind = "sandbox_cluster"
 	OperationKindSandboxVM      OperationKind = "sandbox_vm"
 	OperationKindBucket         OperationKind = "bucket"
+	OperationKindVolumeSnapshot OperationKind = "volume_snapshot"
 )
 
 type OperationList struct {
