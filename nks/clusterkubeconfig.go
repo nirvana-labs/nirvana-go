@@ -34,7 +34,8 @@ func NewClusterKubeconfigService(opts ...option.RequestOption) (r ClusterKubecon
 	return
 }
 
-// Get the kubeconfig for an NKS cluster
+// Get the kubeconfig for an NKS cluster. It grants full access to the cluster, so
+// it requires edit permission on the cluster.
 func (r *ClusterKubeconfigService) Get(ctx context.Context, clusterID string, opts ...option.RequestOption) (res *Kubeconfig, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if clusterID == "" {

@@ -97,15 +97,18 @@ func (r *VMService) ListAutoPaging(ctx context.Context, query VMListParams, opts
 }
 
 // Delete a VM and its volumes. Their snapshots are deleted before the VM and its
-// volumes.
-func (r *VMService) Delete(ctx context.Context, vmID string, opts ...option.RequestOption) (res *operations.Operation, err error) {
+// volumes. With keep_data_volumes, the data volumes are detached and kept, with
+// their snapshots, as standalone volumes; the boot volume is still deleted.
+// Deleting a VM left in error by a delete that kept its data volumes keeps them
+// too.
+func (r *VMService) Delete(ctx context.Context, vmID string, body VMDeleteParams, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if vmID == "" {
 		err = errors.New("missing required vm_id parameter")
 		return nil, err
 	}
 	path := fmt.Sprintf("v1/compute/vms/%s", vmID)
-	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, nil, &res, opts...)
+	err = requestconfig.ExecuteNewRequest(ctx, http.MethodDelete, path, body, &res, opts...)
 	return res, err
 }
 
@@ -465,3 +468,18 @@ const (
 	VMListParamsStatusDeleting VMListParamsStatus = "deleting"
 	VMListParamsStatusError    VMListParamsStatus = "error"
 )
+
+type VMDeleteParams struct {
+	// Keep the VM's data volumes and their snapshots. They are detached from the VM
+	// and can be attached to another VM in the same project and region.
+	KeepDataVolumes param.Opt[bool] `query:"keep_data_volumes,omitzero" json:"-"`
+	paramObj
+}
+
+// URLQuery serializes [VMDeleteParams]'s query parameters as `url.Values`.
+func (r VMDeleteParams) URLQuery() (v url.Values, err error) {
+	return apiquery.MarshalWithSettings(r, apiquery.QuerySettings{
+		ArrayFormat:  apiquery.ArrayQueryFormatComma,
+		NestedFormat: apiquery.NestedQueryFormatBrackets,
+	})
+}

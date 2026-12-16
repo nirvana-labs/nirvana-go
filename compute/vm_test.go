@@ -129,7 +129,7 @@ func TestVMListWithOptionalParams(t *testing.T) {
 	}
 }
 
-func TestVMDelete(t *testing.T) {
+func TestVMDeleteWithOptionalParams(t *testing.T) {
 	t.Skip("Mock server tests are disabled")
 	baseURL := "http://localhost:4010"
 	if envURL, ok := os.LookupEnv("TEST_API_BASE_URL"); ok {
@@ -142,7 +142,13 @@ func TestVMDelete(t *testing.T) {
 		option.WithBaseURL(baseURL),
 		option.WithAPIKey("My API Key"),
 	)
-	_, err := client.Compute.VMs.Delete(context.TODO(), "vm_id")
+	_, err := client.Compute.VMs.Delete(
+		context.TODO(),
+		"vm_id",
+		compute.VMDeleteParams{
+			KeepDataVolumes: nirvana.Bool(true),
+		},
+	)
 	if err != nil {
 		var apierr *nirvana.Error
 		if errors.As(err, &apierr) {
