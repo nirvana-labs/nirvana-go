@@ -116,6 +116,8 @@ type APIKey struct {
 	CreatedAt time.Time `json:"created_at" api:"required" format:"date-time"`
 	// When the API Key expires and is no longer valid.
 	ExpiresAt time.Time `json:"expires_at" api:"required" format:"date-time"`
+	// First characters of the API Key, to tell it apart from others.
+	KeyPrefix string `json:"key_prefix" api:"required"`
 	// Whether this API key is system-managed.
 	Managed bool `json:"managed" api:"required"`
 	// API Key name.
@@ -143,6 +145,7 @@ type APIKey struct {
 		ID           respjson.Field
 		CreatedAt    respjson.Field
 		ExpiresAt    respjson.Field
+		KeyPrefix    respjson.Field
 		Managed      respjson.Field
 		Name         respjson.Field
 		Permissions  respjson.Field

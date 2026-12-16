@@ -136,8 +136,10 @@ type OperationError struct {
 	// left the resource in an error state.
 	Message string `json:"message" api:"required"`
 	// Type of the error: the type a request failing with the same error returns, such
-	// as QUOTA_EXCEEDED_ERROR, or UNEXPECTED_ERROR when the Operation failed for a
-	// reason other than the request itself.
+	// as QUOTA_EXCEEDED_ERROR; CAPACITY_UNAVAILABLE when the region didn't have the
+	// capacity for the Operation, which may succeed later or in another region; or
+	// UNEXPECTED_ERROR when the Operation failed for a reason other than the request
+	// itself.
 	Type string `json:"type" api:"required"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
