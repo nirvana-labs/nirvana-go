@@ -93,7 +93,11 @@ type InstanceType struct {
 	//
 	// Any of "us-sva-2", "us-wdc-1".
 	Region shared.RegionName `json:"region" api:"required"`
-	Series string            `json:"series" api:"required"`
+	// Whether the organization has to add funds before it can create a VM, NKS node,
+	// Agent Cluster node or Agent Sandbox of this Instance Type. Larger Instance Types
+	// need it while the organization is held to the credit limits.
+	RequiresPayment bool   `json:"requires_payment" api:"required"`
+	Series          string `json:"series" api:"required"`
 	// When the Instance Type was updated.
 	UpdatedAt time.Time `json:"updated_at" api:"required" format:"date-time"`
 	Vcpu      int64     `json:"vcpu" api:"required"`
@@ -107,6 +111,7 @@ type InstanceType struct {
 		Name                 respjson.Field
 		NetworkBandwidthGbps respjson.Field
 		Region               respjson.Field
+		RequiresPayment      respjson.Field
 		Series               respjson.Field
 		UpdatedAt            respjson.Field
 		Vcpu                 respjson.Field
