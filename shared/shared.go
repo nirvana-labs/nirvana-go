@@ -330,6 +330,12 @@ func (r *CostQuoteUpdateDiffUsageDimensionBefore) UnmarshalJSON(data []byte) err
 // projections from the organization's current active usage ("≈ $X/mo at current
 // usage").
 type OrganizationBillingSummary struct {
+	// Whether the organization is held to the credit limits, which apply while it
+	// still has free credit and has paid less than the amount that lifts them. While
+	// they apply, quotas show the lower vCPU and memory limits for VMs, NKS worker
+	// nodes and Agent Clusters, and Instance Types too large to create are marked
+	// requires_payment. Adding funds lifts them.
+	CreditLimitsApply bool `json:"credit_limits_apply" api:"required"`
 	// Arbitrary-precision decimal serialized as a string (e.g. "58.40").
 	DailyCost string `json:"daily_cost" api:"required" format:"decimal"`
 	// Arbitrary-precision decimal serialized as a string (e.g. "58.40").
@@ -348,6 +354,7 @@ type OrganizationBillingSummary struct {
 	RunwayMonths string `json:"runway_months" api:"nullable" format:"decimal"`
 	// JSON contains metadata for fields, check presence with [respjson.Field.Valid].
 	JSON struct {
+		CreditLimitsApply     respjson.Field
 		DailyCost             respjson.Field
 		EffectiveBalance      respjson.Field
 		MonthlyCost           respjson.Field

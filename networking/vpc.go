@@ -88,7 +88,7 @@ func (r *VPCService) ListAutoPaging(ctx context.Context, query VPCListParams, op
 	return pagination.NewCursorAutoPager(r.List(ctx, query, opts...))
 }
 
-// Delete a VPC
+// Delete a VPC and its firewall rules
 func (r *VPCService) Delete(ctx context.Context, vpcID string, opts ...option.RequestOption) (res *operations.Operation, err error) {
 	opts = slices.Concat(r.Options, opts)
 	if vpcID == "" {
